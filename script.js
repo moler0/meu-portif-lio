@@ -25,7 +25,7 @@ frases: [
       descricao: "A Buenos Alfajores já tinha loja física, mas os pedidos dependiam de o cliente entrar em contato sem saber o que havia disponível. O site criou um catálogo online com produtos e valores, e o cliente que decide o que quer é direcionado ao WhatsApp para finalizar o pedido.",
       tecnologias: "HTML, CSS, JS",
       imagem: "",
-      codigo: "https://github.com/seu-usuario/projeto-2",
+      codigo: "https://github.com/moler0/buenos-alfajores",
       demo: "",
     },
   ],
