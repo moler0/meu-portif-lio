@@ -1,0 +1,78 @@
+:root {
+  --fundo: #070a12;
+  --painel: rgba(18, 24, 40, 0.65);
+  --texto: #e6eaf5;
+  --suave: #8b95ad;
+  --linha: rgba(120, 140, 200, 0.22);
+  --ciano: #3df2e0;
+  --violeta: #8b6cff;
+  --titulo: "Space Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--fundo); color: var(--texto); font: 400 1.05rem/1.6 var(--titulo); overflow-x: hidden; }
+
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+/* Luz que segue o mouse */
+.brilho { 
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 30%), rgba(139,108,255,.16), transparent 70%);
+}
+main, footer { position: relative; z-index: 1; max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+main { padding-top: 5rem; }
+
+.hero { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; }
+.terminal { font-family: var(--mono); color: var(--ciano); }
+h1 { font-size: clamp(3rem, 11vw, 6.5rem); line-height: 1; font-weight: 700; letter-spacing: -0.04em;
+  background: linear-gradient(100deg, var(--texto) 20%, var(--ciano) 60%, var(--violeta));
+  -webkit-background-clip: text; background-clip: text; color: transparent; margin: .5rem 0 1rem; }
+.lead { font-size: clamp(1.1rem, 3vw, 1.6rem); color: var(--suave); }
+.digitando { color: var(--ciano); font-family: var(--mono); border-right: 2px solid var(--ciano); padding-right: 2px; }
+
+.botoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.botao { padding: .6rem 1.2rem; border: 1px solid var(--linha); border-radius: .5rem; color: var(--texto);
+  text-decoration: none; font-family: var(--mono); font-size: .9rem; background: var(--painel); transition: border-color .2s, box-shadow .2s; }
+.botao:hover { border-color: var(--ciano); box-shadow: 0 0 18px rgba(61,242,224,.3); }
+a:focus-visible, .cartao:focus-visible { outline: 2px solid var(--ciano); outline-offset: 3px; }
+
+section { margin-top: 5rem; }
+h2 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+h2 small { font: 400 .8rem var(--mono); color: var(--suave); }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; }
+
+/* Cartões com inclinação 3D e luz interna */
+.cartao { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--linha);
+  border-radius: .9rem; background: var(--painel); backdrop-filter: blur(8px); transition: transform .15s ease-out, border-color .2s;
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.cartao::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s;
+  background: radial-gradient(260px circle at var(--px, 50%) var(--py, 50%), rgba(61,242,224,.18), transparent 70%); }
+.cartao:hover { border-color: rgba(61,242,224,.6); }
+.cartao:hover::after { opacity: 1; }
+
+.imagem { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; display: block; filter: saturate(.8); transition: filter .3s, transform .4s; }
+.cartao:hover .imagem { filter: saturate(1.2); transform: scale(1.05); }
+.moldura { overflow: hidden; }
+.sem-imagem { aspect-ratio: 16 / 9; }
+.corpo { padding: 1.1rem 1.25rem 1.3rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+.corpo h3 { font-size: 1.2rem; }
+.corpo p { color: var(--suave); font-size: .95rem; }
+.meta { font: 400 .8rem var(--mono); color: var(--ciano); }
+.acoes { display: flex; gap: 1rem; margin-top: auto; padding-top: .5rem; font: 500 .85rem var(--mono); }
+.acoes a { color: var(--texto); text-decoration-color: var(--violeta); text-underline-offset: .25em; }
+.status { color: var(--suave); font-family: var(--mono); }
+
+.skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.skills li { font: 400 .9rem var(--mono); padding: .35rem .8rem; border: 1px solid var(--linha); border-radius: 2rem; background: var(--painel); }
+
+footer { padding-top: 4rem; padding-bottom: 3rem; color: var(--suave); font: 400 .85rem var(--mono); }
+
+/* Entrada ao rolar a página */
+.revelar { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+.revelar.visivel { opacity: 1; transform: none; }
+
+/* Acessibilidade: quem prefere menos movimento não recebe animações */
+@media (prefers-reduced-motion: reduce) {
+  .revelar { opacity: 1; transform: none; transition: none; }
+  .cartao, .imagem { transition: none; }
+}
