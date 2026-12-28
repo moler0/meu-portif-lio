@@ -13,20 +13,20 @@ frases: [
 ],  skills: ["HTML", "CSS", "JavaScript", "Python", "Git", "IA"],
   projetos: [
     {
-      nome: "Instituto Viver",
+      nome: "Site Performance Eventos",
       descricao: "A empresa dependia de um folder para mostrar seus serviços e não tinha um canal online para ser encontrada. O site reúne soluções, clientes e um botão de WhatsApp, facilitando o pedido de orçamento.",
       tecnologias: "HTML, CSS, JS",
-      imagem: "",                      // ex.: "img/projeto1.png" (coloque a imagem na pasta img/)
-      codigo: "https://github.com/moler0/instituto-viver",
-      demo: "",
+      imagem: "img/performace.png",                      // ex.: "img/projeto1.png" (coloque a imagem na pasta img/)
+      codigo: "https://github.com/moler0/Site-performace",
+      demo: "https://performanceeventos.com",
     },
     { 
-      nome: "Buenos Alfajores",
+      nome: "Site Buenos Alfajores",
       descricao: "A Buenos Alfajores já tinha loja física, mas os pedidos dependiam de o cliente entrar em contato sem saber o que havia disponível. O site criou um catálogo online com produtos e valores, e o cliente que decide o que quer é direcionado ao WhatsApp para finalizar o pedido.",
       tecnologias: "HTML, CSS, JS",
-      imagem: "",
+      imagem: "img/buenos.png",                      // ex.: "img/projeto1.png" (coloque a imagem na pasta img/)
       codigo: "https://github.com/moler0/buenos-alfajores",
-      demo: "",
+      demo: "https://moler0.github.io/buenos-alfajores/",
     },
   ],
 };
