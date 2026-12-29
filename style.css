@@ -103,3 +103,14 @@ footer { padding-top: 4rem; padding-bottom: 3rem; color: var(--suave); font: 400
     flex-shrink: 0;
     align-self: center;
 }
+
+@media (max-width: 700px) {
+  main { padding-top: 3rem; }
+  section { margin-top: 3.5rem; }
+  .hero { min-height: auto; padding: 2rem 0; }
+  .sobre { flex-direction: column; gap: 1.5rem; }
+  .sobre p { text-align: left; }
+  .foto { width: 10rem; }
+  .botoes .botao { flex: 1 1 calc(50% - .75rem); text-align: center; }
+}
+
