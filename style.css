@@ -76,3 +76,30 @@ footer { padding-top: 4rem; padding-bottom: 3rem; color: var(--suave); font: 400
   .revelar { opacity: 1; transform: none; transition: none; }
   .cartao, .imagem { transition: none; }
 }
+.sobre {
+    display: flex;
+    gap: 2rem;
+    align-items: stretch;
+}
+
+.sobre p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin: 0 0 1rem;
+    text-align: justify;
+}
+
+.sobre p:last-child {
+    margin-bottom: 0;
+}
+
+.foto {
+    width: 16rem;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--linha);
+    flex-shrink: 0;
+    align-self: center;
+}

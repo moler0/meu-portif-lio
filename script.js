@@ -3,7 +3,7 @@ const CONFIG = {
   nome: "João Guilherme Molero", // seu nome completo
   githubUser: "moler0",           // usado para buscar seus repositórios automaticamente
   linkedin: "https://www.linkedin.com/in/moler0/",
-  email: "seuemail@exemplo.com",
+  email: "molerosem@gmail.com",
   whatsapp: "5511954624320",  // 55 + DDD + número, só dígitos
 frases: [
   "projetos com IA",
